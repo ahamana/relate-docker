@@ -47,6 +47,7 @@ rm -rf \
     doc \
     docker-image-run-py \
     frontend \
+    grading-run-agent \
     tests
 rm \
     .editorconfig \
@@ -55,8 +56,6 @@ rm \
     AGENTS.md \
     biome.json \
     CLAUDE.md \
-    docker-clean-containers.sh \
-    exercise-docker.py \
     LICENSE \
     local_settings_example.py \
     package*.json \
