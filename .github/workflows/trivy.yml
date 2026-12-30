@@ -40,6 +40,7 @@ jobs:
           scan-ref: ${{ github.repository_owner }}/relate:python${{ matrix.python-version }}-${{ matrix.os }}
           scanners: vuln
           output: trivy.txt
+          version: latest
 
       - name: Publish Trivy Output to Summary
         shell: bash
