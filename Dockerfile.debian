@@ -22,8 +22,7 @@ ENV UV_PROJECT_ENVIRONMENT=/usr/local
 COPY --link --from=node /usr/local/bin /usr/local/bin
 COPY --link --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 
-ADD --link https://api.github.com/repos/inducer/relate/git/refs/heads/${GIT_BRANCH} /dev/null
-RUN git clone -b ${GIT_BRANCH} --depth 1 https://github.com/inducer/relate.git ${RELATE_HOME}
+ADD --link https://github.com/inducer/relate.git#${GIT_BRANCH} ${RELATE_HOME}
 
 WORKDIR ${RELATE_HOME}
 
@@ -38,7 +37,6 @@ uv sync --extra postgres
 rm -rf \
     .basedpyright \
     .ci \
-    .git \
     .github \
     doc \
     docker-image-run-py \
